@@ -2,9 +2,11 @@
 
 > 状态：草稿，**未提交**。带 `[TODO]` 的字段提交前必须补齐/核对；
 > JetBrains 双码到账并实际使用前，不得把工具使用写成已完成事实。
-> 赛道：**Category 3**（activity mini-game，以官方规则页类名为准，
-> 提交前再核对一次）。截止：2027-01-13 03:00 北京时间（以官方为准，
-> 预留至少 1 天缓冲）。
+> 赛道：**Category 3 (Event Mini Game)**（2026-12-18 已核官方规则页
+> 原文 https://cloud9.devpost.com/rules ）。截止：2027-01-12 11:00
+> Pacific Time = 2027-01-13 03:00 北京时间，预留至少 1 天缓冲。
+> Internal working draft (Chinese notes); the paste-ready Devpost
+> text below is in English, per the rules' language requirement.
 
 ## Project name
 
@@ -17,7 +19,7 @@ fatigue fade and aim bias — then prescribes your next drill.
 
 ## Category
 
-Category 3 — activity mini-game `[TODO: 提交前核对官方类名原文]`
+Category 3 (Event Mini Game)
 
 ## About the project（Devpost 正文，可直接粘贴）
 
@@ -32,10 +34,10 @@ start the prescribed drill in one click.
 
 ### What it does
 
-- **30-second rounds** at four difficulties (Chill → Radiant). Targets
+- **30-second rounds** at four difficulties (Chill → Elite). Targets
   expire if you're slow, so reaction time is honest — no camping.
 - **Live HUD**: accuracy, median reaction, streak, score and an
-  esports-style rank (Silver → Radiant).
+  esports-style rank (Silver → Grandmaster).
 - **Coach review after every round**, ranked by severity, each finding
   backed by the numbers behind it:
   - weak or slow quadrant (e.g. "bottom-left flicks land at 40% vs 80%
@@ -75,12 +77,28 @@ LLM coach would, but it is deterministic, explainable (every claim
 shows its evidence), private (history never leaves the browser), and
 free forever — it works fully offline with no account and no API key.
 
-Tooling: developed with JetBrains tools during the hackathon window —
+Tooling: `[TODO 前勿粘贴本段]` JetBrains tool use during the hackathon window —
 `[TODO: 双码到账兑换后补：具体 IDE 名称/版本、AI Assistant / Junie
 的实际使用方式（生成/重构/测试哪些部分）、截图或日志证据链接；
 .idea/ 是否随仓库提交按官方证明方式核对后再定]`. The deterministic
 core/test split is what made AI-assisted development safe here: every
 suggested change had to keep the test suite green.
+
+### Methodology
+
+The category problem is a booth/event mini-game that a passer-by can
+play in 30 seconds and walk away with something. Our approach: make
+the score the least interesting output. Every shot is recorded with
+quadrant, reaction time and click offset; targets expire so reaction
+time cannot be gamed by camping; after the round a deterministic
+on-device coach turns that data into severity-ranked diagnoses, each
+with its evidence and a one-click drill that trains exactly the
+diagnosed weakness. The demo mode replays a scripted player through
+the identical shot pipeline, so judges see the coach find a planted
+bottom-left weakness and late-round fade without needing a mouse.
+Zero dependencies and offline operation keep it booth-proof: any
+laptop or tablet with a browser can run it, no account, no network,
+no per-play cost.
 
 ### Challenges we ran into
 
@@ -101,8 +119,9 @@ suggested change had to keep the test suite green.
   play — and shows its work.
 - Zero-cost by construction: no server, no account, no paid API,
   works offline from a single folder.
-- 17 unit tests over the core, including demo determinism and
-  geometry honesty (every scripted hit/miss matches the hit test).
+- 23 unit tests over the core, including demo determinism,
+  geometry honesty (every scripted hit/miss matches the hit test),
+  and boundary cases (bad inputs cannot poison the stats).
 
 ### What we learned
 
@@ -123,20 +142,26 @@ javascript, html5, css3, canvas, webaudio, node-test
 
 ## Try it out
 
-- Live demo: `[TODO: 部署链接（GitHub Pages 等免费静态托管）]`
-- Demo mode: `[TODO: 同上链接 + ?demo=1]`
-- Source: `[TODO: 公开仓库链接（建仓需 Ethan 批准后）]`
+- Live demo: https://zhanghaozhi-dev.github.io/aimcoach/
+- Demo mode: https://zhanghaozhi-dev.github.io/aimcoach/?demo=1
+- Source: https://github.com/ZhangHaozhi-dev/aimcoach
 - Run locally: open `index.html`, or `python3 -m http.server 8000`;
   tests: `npm test`.
 
 ## 提交前核对清单
 
-- [ ] 官方规则页核对：Category 3 类名原文、视频时长/形式、仓库
-      公开与许可证要求、JetBrains 工具使用证明方式、团队/单人资格
+- [x] 官方规则页核对（2026-12-18）：Category 3 (Event Mini Game)；
+      视频 <3 分钟、YouTube 公开；仓库公开+开源许可证（MIT 已有，
+      GitHub About 显示 MIT）；鼓励提交 .idea/.junie/.air 作证据；
+      单人可参赛（成年、非制裁地区）；Stage One pass/fail 查
+      JetBrains 工具真实使用；五项等权评分；截止后不可改提交；
+      获奖 affidavit + 非美 W-8BEN、10 个工作日内回表
 - [ ] 双码到账 → 兑换 → 实际使用 JetBrains AI 工具并留证（截图/
       日志），回填上文 `[TODO]`，删除未发生的表述
-- [ ] 演示视频 ≤3 分钟上传（脚本见 DEMO_SCRIPT.md），链接填入
+- [ ] 演示视频 <3 分钟上传 YouTube 公开（脚本见 DEMO_SCRIPT.md），
+      链接填入；无第三方商标/版权音乐
 - [ ] 截图 3–5 张：对局中 HUD、教练复盘卡、象限热力图、进度曲线、
       demo 模式横幅
-- [ ] 部署链接与 `?demo=1` 链接实测可打开（无痕窗口）
+- [x] 部署链接与 `?demo=1` 链接实测可打开（2026-12-18 文本抓取
+      核验；提交前再无痕窗口复核）
 - [ ] Ethan 本人确认后才提交；涉及身份核验/affidavit 提前备证件

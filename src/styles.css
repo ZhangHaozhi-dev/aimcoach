@@ -9,13 +9,13 @@ header p { color: #9aa7b4; margin: 0; max-width: 70ch; }
 .banner { margin-top: 12px; padding: 10px 14px; border: 1px solid #d29922;
   border-radius: 10px; background: #2a2107; color: #f0d48a; }
 button, select { font: inherit; }
-button { padding: 9px 16px; border-radius: 8px; border: 1px solid #30363d;
+button { min-height: 44px; padding: 9px 16px; border-radius: 8px; border: 1px solid #30363d;
   background: #161b22; color: #e6edf3; cursor: pointer; }
 button:hover:not(:disabled) { border-color: #7ee787; }
 button:disabled { opacity: .45; cursor: default; }
 #start { background: #238636; border-color: #238636; color: #fff; font-weight: 700; }
 #controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 16px 0 4px; }
-#controls select { padding: 8px; border-radius: 8px; background: #161b22;
+#controls select { min-height: 44px; padding: 8px; border-radius: 8px; background: #161b22;
   color: #e6edf3; border: 1px solid #30363d; }
 #hud { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center;
   margin: 12px 0; font-size: 15px; }
@@ -72,4 +72,13 @@ code { background: #161b22; padding: 1px 6px; border-radius: 6px; }
 }
 @media (prefers-reduced-motion: reduce) {
   #botCursor { transition: none; }
+}
+
+button:focus-visible, select:focus-visible {
+  outline: 3px solid #58a6ff; outline-offset: 2px; }
+#heatmap .cell { color: #f2f7fc; }
+@media (max-width: 640px) {
+  h1 { font-size: 28px; }
+  #hud { font-size: 14px; gap: 6px 12px; }
+  header, main, footer { padding: 12px; }
 }

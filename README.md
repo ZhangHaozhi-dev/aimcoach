@@ -7,8 +7,11 @@ session-over-session trend — ranks the diagnoses by severity with the
 evidence behind each, and prescribes the next drill in one click.
 
 Built for **Cloud9 x JetBrains: Sky's The Limit** (Category 3 —
-activity mini-game), deadline 2027-01-13 03:00 Beijing time
-(verify against the official rules page before submitting).
+Event Mini Game), deadline January 12, 2027, 11:00 am Pacific Time
+(2027-01-13 03:00 Beijing time), per the official rules:
+https://cloud9.devpost.com/rules
+Live demo: https://zhanghaozhi-dev.github.io/aimcoach/
+(demo mode: https://zhanghaozhi-dev.github.io/aimcoach/?demo=1)
 
 ## Run
 
@@ -30,10 +33,10 @@ history. See `DEMO_SCRIPT.md` for the ≤3-minute video script and
 
 ## Play
 
-- 4 difficulties (Chill 72px → Radiant 36px); targets **expire** if
+- 4 difficulties (Chill 72px → Elite 36px); targets **expire** if
   you're slow, so reaction time is honest. Misses and expiries count.
 - Live HUD: accuracy, median reaction, streak, score, rank
-  (Silver → Radiant), personal best. Space starts, Esc pauses
+  (Silver → Grandmaster), personal best. Space starts, Esc pauses
   (auto-pauses when the tab hides). Sound via WebAudio, mutable.
 - After each round: severity-ranked coach cards with evidence and a
   one-click prescribed drill (quadrant isolation / precision / speed /
@@ -45,12 +48,13 @@ history. See `DEMO_SCRIPT.md` for the ≤3-minute video script and
 ## Test
 
 ```bash
-npm test   # node --test tests/logic.test.js tests/coach.test.js
+npm test   # node --test tests/logic.test.js tests/coach.test.js tests/boundary.test.js
 ```
 
-17 tests over the pure core, including demo determinism (same seed →
+23 tests over the pure core, including demo determinism (same seed →
 identical round), demo geometry honesty (scripted hits/misses match
-the real hit test), and every coach rule.
+the real hit test), every coach rule, and boundary cases (NaN/bad
+inputs, accuracy-only fatigue, tiny-arena quadrant placement).
 
 ## How it works
 
@@ -67,14 +71,19 @@ the real hit test), and every coach rule.
 - Coach design: the advice interface mirrors what an LLM coach would
   return (diagnosis + evidence + drill prescription), but runs as a
   deterministic local rule engine — zero runtime cost, explainable,
-  private, offline. JetBrains AI tools are used at development time
-  (see Tooling), not at runtime.
+  private, offline. JetBrains tools are for development time only
+  (see Tooling), never at runtime.
 
 ## Tooling (JetBrains)
 
-- Developed with a JetBrains IDE + AI Assistant / Junie during the
-  hackathon window. （双码到账兑换后补具体 IDE 版本、AI 实际使用
-  记录与截图，提交前按官方证明方式核对；未实际使用前不写成事实。）
+- Status (honest, pre-submission): registered for the hackathon; the
+  All Products Pack + AI Ultimate codes have not arrived yet. Once
+  they land, the project will be opened and worked on in a JetBrains
+  IDE (with AI Assistant / Junie), the real `.idea/` / `.junie/`
+  folders committed as supporting evidence (the rules encourage
+  this), and this section updated with the IDE name/version and what
+  the AI tools actually did. Until then, no JetBrains usage is
+  claimed.
 
 ## Roadmap to submission
 
@@ -82,7 +91,9 @@ the real hit test), and every coach rule.
 - [x] Coach v2: quadrant, fatigue, bias, consistency, trend + drills
 - [x] Demo mode (`?demo=1`), Devpost draft (`SUBMISSION.md`),
       video script (`DEMO_SCRIPT.md`)
+- [x] Public repo (MIT) + deployed static demo on GitHub Pages
 - [ ] Redeem All Products Pack + AI Ultimate codes when the email
-      lands; use JetBrains AI tools and record evidence
-- [ ] Record demo video ≤3 min, screenshots, deploy static page,
-      public repo (needs Ethan's go-ahead), Devpost submission
+      lands; use JetBrains tools and record evidence (Stage One
+      pass/fail requires genuine JetBrains tool use)
+- [ ] Record demo video <3 min (YouTube, public), screenshots,
+      Devpost submission

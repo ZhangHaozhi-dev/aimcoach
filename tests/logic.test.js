@@ -56,7 +56,7 @@ test("trend advice compares with history", () => {
 
 test("rank ladder", () => {
   const mk = (acc, med) => ({ attempts: 20, accuracy: acc, medianReactionMs: med });
-  assert.strictEqual(L.rankOf(mk(0.95, 300)), "Radiant");
+  assert.strictEqual(L.rankOf(mk(0.95, 300)), "Grandmaster");
   assert.strictEqual(L.rankOf(mk(0.75, 500)), "Diamond");
   assert.strictEqual(L.rankOf(mk(0.3, 900)), "Silver");
 });

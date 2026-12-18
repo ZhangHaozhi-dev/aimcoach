@@ -10,14 +10,18 @@ const params = new URLSearchParams(location.search);
 let round = null;
 let roundSeq = 0;
 let lastReview = null;
-let soundOn = localStorage.getItem(SOUND_KEY) !== "off";
+let soundOn = true;
+try { soundOn = localStorage.getItem(SOUND_KEY) !== "off"; }
+catch { /* storage blocked (private mode): defaults, game still runs */ }
 let audioCtx = null;
 
 /* ---------- history ---------- */
 function loadHistory() {
   try {
     const h = JSON.parse(localStorage.getItem(HISTORY_KEY));
-    return Array.isArray(h) ? h.filter((x) => x && typeof x === "object") : [];
+    return Array.isArray(h) ? h.filter((x) => x && typeof x === "object" &&
+      (x.medianReactionMs == null || Number.isFinite(x.medianReactionMs)) &&
+      (x.score == null || Number.isFinite(x.score))) : [];
   } catch { return []; }
 }
 function saveHistory(h) {
@@ -143,7 +147,7 @@ function stopRound(silent) {
 }
 
 function pauseRound() {
-  if (!round || round.paused || round.counting) return;
+  if (!round || round.paused) return; // countdown pauses too (tab hide)
   round.paused = true;
   round.pauseStarted = performance.now();
   for (const e of round.timeouts) {
@@ -318,7 +322,9 @@ function endRound() {
   renderReview(stats, advice, rank, wasDemo);
   drawChart(chartHistory);
   $("coach").hidden = false;
-  $("coach").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  $("coach").scrollIntoView({ block: "nearest",
+    behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
+      ? "auto" : "smooth" });
   hud(stats); // keep final numbers in HUD after round object is gone
 }
 
@@ -371,7 +377,7 @@ function renderReview(stats, advice, rank, wasDemo) {
     cell.className = "cell";
     const acc = v.accuracy;
     cell.style.background = acc == null ? "#161b22"
-      : `hsl(${Math.round(acc * 125)}, 45%, ${14 + acc * 14}%)`;
+      : `hsl(${Math.round(acc * 125)}, 45%, ${12 + acc * 10}%)`;
     const b = document.createElement("b");
     b.textContent = acc == null ? "–" : Math.round(acc * 100) + "%";
     const span = document.createElement("span");
@@ -394,7 +400,8 @@ function drawChart(history) {
     return;
   }
   const vals = pts.map((h) => h.medianReactionMs);
-  const min = Math.min(...vals) * 0.9, max = Math.max(...vals) * 1.1;
+  let min = Math.min(...vals) * 0.9, max = Math.max(...vals) * 1.1;
+  if (!(max > min)) { min = Math.max(0, min - 50); max = min + 100; }
   const X = (i) => 44 + (i / (pts.length - 1)) * (c.width - 70);
   const Y = (v) => c.height - 26 - ((v - min) / (max - min)) * (c.height - 56);
   ctx.strokeStyle = "#30363d"; ctx.lineWidth = 1;
@@ -445,15 +452,19 @@ function resultText() {
 }
 $("copyResult").addEventListener("click", async () => {
   const text = resultText();
+  let copied = false;
   try {
     await navigator.clipboard.writeText(text);
-    $("copyState").textContent = "Copied ✓";
+    copied = true;
   } catch {
     const ta = document.createElement("textarea");
     ta.value = text; document.body.appendChild(ta);
-    ta.select(); document.execCommand("copy"); ta.remove();
-    $("copyState").textContent = "Copied ✓";
+    ta.select();
+    try { copied = document.execCommand("copy"); } catch { copied = false; }
+    ta.remove();
   }
+  $("copyState").textContent = copied ? "Copied ✓"
+    : "Copy failed — select the review text manually";
 });
 
 /* ---------- controls ---------- */
@@ -468,7 +479,8 @@ $("exitDemo").addEventListener("click", exitDemo);
 $("pause").addEventListener("click", togglePause);
 $("sound").addEventListener("click", () => {
   soundOn = !soundOn;
-  localStorage.setItem(SOUND_KEY, soundOn ? "on" : "off");
+  try { localStorage.setItem(SOUND_KEY, soundOn ? "on" : "off"); }
+  catch { /* preference just won't persist */ }
   paintSound();
   if (soundOn) sfx.go();
 });
@@ -481,7 +493,7 @@ document.addEventListener("keydown", (ev) => {
   }
 });
 document.addEventListener("visibilitychange", () => {
-  if (document.hidden && round && !round.paused && !round.counting) pauseRound();
+  if (document.hidden && round && !round.paused) pauseRound();
 });
 
 paintSound();

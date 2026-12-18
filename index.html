@@ -17,13 +17,14 @@
   <button id="exitDemo" type="button">Exit demo</button></p>
 </header>
 <main>
+  <noscript><p class="banner">AimCoach needs JavaScript — the game and the on-device coach run entirely in your browser (no account, no network).</p></noscript>
   <section id="controls" aria-label="round controls">
     <label>Difficulty
       <select id="difficulty">
         <option value="chill">Chill · 72px</option>
         <option value="standard" selected>Standard · 56px</option>
         <option value="pro">Pro · 44px</option>
-        <option value="radiant">Radiant · 36px</option>
+        <option value="elite">Elite · 36px</option>
       </select>
     </label>
     <button id="start" type="button">Start round (Space)</button>
@@ -41,7 +42,7 @@
     <span>Rank <b id="rank">Unranked</b></span>
     <span>Best <b id="best">–</b></span>
   </section>
-  <div id="arena" aria-label="aim arena">
+  <div id="arena" role="application" aria-label="Aim arena. Click or tap each target before it expires.">
     <div id="target" hidden></div>
     <div id="botCursor" hidden aria-hidden="true"></div>
     <div id="overlay" hidden><span id="overlayText"></span></div>
@@ -53,12 +54,12 @@
     <div id="summary"></div>
     <div id="advice"></div>
     <h3>Quadrant heatmap</h3>
-    <div id="heatmap" aria-label="per-quadrant accuracy"></div>
+    <div id="heatmap" role="group" aria-label="Per-quadrant accuracy"></div>
     <h3>Progress</h3>
-    <canvas id="chart" width="860" height="160"></canvas>
+    <canvas id="chart" width="860" height="160" role="img" aria-label="Median reaction time per session chart"></canvas>
     <p>
       <button id="copyResult" type="button">📋 Copy full result</button>
-      <span id="copyState" class="hint"></span>
+      <span id="copyState" class="hint" aria-live="polite"></span>
     </p>
     <p class="hint">History is stored locally in your browser (demo rounds
     are never saved). Coach logic runs fully on-device — deterministic
@@ -67,7 +68,7 @@
 </main>
 <footer>
   <p class="hint">Built for Cloud9 x JetBrains: Sky's The Limit ·
-  Category 3. Add <code>?demo=1</code> to the URL for an auto-playing
+  Category 3 (Event Mini Game). Add <code>?demo=1</code> to the URL for an auto-playing
   demo round (for recording).</p>
 </footer>
 <script src="src/logic.js"></script>

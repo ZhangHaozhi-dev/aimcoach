@@ -15,7 +15,7 @@ const DIFFICULTIES = {
   chill:    { label: "Chill",    targetSize: 72, targetLifeMs: 2200 },
   standard: { label: "Standard", targetSize: 56, targetLifeMs: 1600 },
   pro:      { label: "Pro",      targetSize: 44, targetLifeMs: 1150 },
-  radiant:  { label: "Radiant",  targetSize: 36, targetLifeMs: 900 },
+  elite:    { label: "Elite",    targetSize: 36, targetLifeMs: 900 },
 };
 
 function quadrantOf(x, y, w, h) {
@@ -36,6 +36,14 @@ function percentile(sorted, p) {
   return sorted[Math.max(0, idx)];
 }
 
+const finite = (v) => typeof v === "number" && Number.isFinite(v);
+const cleanReaction = (v) => (finite(v) && v >= 0 ? v : null);
+const cleanShots = (shots) => (Array.isArray(shots) ? shots : [])
+  .filter((s) => s && typeof s === "object")
+  .map((s) => ({ ...s, hit: !!s.hit, reactionMs: cleanReaction(s.reactionMs),
+                 dx: finite(s.dx) ? s.dx : null,
+                 dy: finite(s.dy) ? s.dy : null }));
+
 function halfStats(shots) {
   const hits = shots.filter((s) => s.hit);
   const reactions = hits.map((s) => s.reactionMs).filter((v) => v != null)
@@ -49,7 +57,8 @@ function halfStats(shots) {
 
 /* shots: [{hit, reactionMs|null, quadrant, dx?, dy?, expired?}]
    dx/dy = click point minus target centre (px); used for aim-bias. */
-function summarize(shots) {
+function summarize(rawShots) {
+  const shots = cleanShots(rawShots);
   const hits = shots.filter((s) => s.hit);
   const reactions = hits.map((s) => s.reactionMs).filter((v) => v != null)
     .sort((a, b) => a - b);
@@ -144,9 +153,10 @@ function slowestQuadrant(stats) {
 function rankOf(stats) {
   const acc = stats.accuracy;
   const med = stats.medianReactionMs;
-  if (stats.attempts < 10) return "Unranked";
-  if (acc >= 0.9 && med != null && med <= 350) return "Radiant";
-  if (acc >= 0.85 && med != null && med <= 420) return "Immortal";
+  if (!finite(stats.attempts) || stats.attempts < 10 || !finite(acc))
+    return "Unranked";
+  if (acc >= 0.9 && med != null && med <= 350) return "Grandmaster";
+  if (acc >= 0.85 && med != null && med <= 420) return "Master";
   if (acc >= 0.75 && med != null && med <= 500) return "Diamond";
   if (acc >= 0.6 && med != null && med <= 620) return "Platinum";
   if (acc >= 0.45) return "Gold";
@@ -157,7 +167,8 @@ function rankOf(stats) {
    (ms/session, negative = improving) over the last up-to-8 sessions. */
 function trendOf(history) {
   const pts = (history || [])
-    .filter((h) => h && h.medianReactionMs != null).slice(-8);
+    .filter((h) => h && finite(h.medianReactionMs) && h.medianReactionMs >= 0)
+    .slice(-8);
   if (pts.length < 3) return null;
   const n = pts.length;
   const xs = pts.map((_, i) => i);
@@ -243,17 +254,21 @@ function coachAdvice(stats, history = []) {
     });
   }
 
-  if (stats.fatigueDeltaMs != null && stats.attempts >= 16 &&
-      (stats.fatigueDeltaMs > 80 || (stats.fatigueAccDrop || 0) > 0.15)) {
+  if (stats.attempts >= 16 &&
+      ((stats.fatigueDeltaMs != null && stats.fatigueDeltaMs > 80) ||
+       (stats.fatigueAccDrop || 0) > 0.15)) {
+    const med = (v) => v != null ? `${Math.round(v)}ms` : "no hits";
     advice.push({
       focus: "fatigue", severity: 2, title: "You fade late in the round",
-      text: `Second-half median was ${Math.round(stats.secondHalf.medianReactionMs)}ms ` +
-        `vs ${Math.round(stats.firstHalf.medianReactionMs)}ms in the first half` +
+      text: `Second-half median was ${med(stats.secondHalf.medianReactionMs)} ` +
+        `vs ${med(stats.firstHalf.medianReactionMs)} in the first half` +
         ((stats.fatigueAccDrop || 0) > 0.15
           ? `, and accuracy dropped ${Math.round(stats.fatigueAccDrop * 100)} points`
           : "") +
         `. Shorter, fresher sets beat grinding tired.`,
-      evidence: `+${Math.round(stats.fatigueDeltaMs)}ms slowdown across halves`,
+      evidence: stats.fatigueDeltaMs != null
+        ? `${stats.fatigueDeltaMs >= 0 ? "+" : ""}${Math.round(stats.fatigueDeltaMs)}ms across halves`
+        : `accuracy -${Math.round((stats.fatigueAccDrop || 0) * 100)} points across halves`,
       drill: { mode: "classic", seconds: 20, targetSize: 56,
                goal: "Hold first-half pace for the whole round" },
     });
@@ -293,7 +308,8 @@ function coachAdvice(stats, history = []) {
     });
   }
 
-  const prev = history[history.length - 1];
+  const prev = [...(Array.isArray(history) ? history : [])].reverse()
+    .find((h) => h && finite(h.medianReactionMs));
   const trend = trendOf(history);
   if (trend && Math.abs(trend.slopeMsPerSession) >= 8) {
     const improving = trend.slopeMsPerSession < 0;
@@ -314,8 +330,7 @@ function coachAdvice(stats, history = []) {
                goal: improving ? "Hold accuracy on smaller targets"
                                : "Clean reps, no hero flicks" },
     });
-  } else if (prev && prev.medianReactionMs != null &&
-             stats.medianReactionMs != null) {
+  } else if (prev && stats.medianReactionMs != null) {
     const delta = Math.round(prev.medianReactionMs - stats.medianReactionMs);
     advice.push({
       focus: "trend", severity: 1, title: "Vs last session",
@@ -352,14 +367,17 @@ function nextTarget(rand, w, h, size, quadrant = null) {
   const half = Math.min(size, w, h) / 2;
   let x0 = half, x1 = w - half, y0 = half, y1 = h - half;
   if (quadrant) {
-    if (quadrant.includes("L")) x1 = Math.min(x1, w / 2 - 1);
-    else x0 = Math.max(x0, w / 2);
-    if (quadrant.includes("T")) y1 = Math.min(y1, h / 2 - 1);
-    else y0 = Math.max(y0, h / 2);
+    // Centre must stay in the quadrant even when the target is wider
+    // than half the arena (tiny window): quadrant wins over margin.
+    if (quadrant.includes("L")) { x0 = Math.min(x0, w / 4); x1 = Math.min(Math.max(x1, w / 4), w / 2 - 1); }
+    else { x0 = Math.max(Math.min(x0, (3 * w) / 4), w / 2); x1 = Math.max(x1, (3 * w) / 4); }
+    if (quadrant.includes("T")) { y0 = Math.min(y0, h / 4); y1 = Math.min(Math.max(y1, h / 4), h / 2 - 1); }
+    else { y0 = Math.max(Math.min(y0, (3 * h) / 4), h / 2); y1 = Math.max(y1, (3 * h) / 4); }
   }
+  const clamp = (v, hi) => Math.min(Math.max(v, 0), Math.max(0, hi));
   return {
-    x: x0 + rand() * Math.max(0, x1 - x0),
-    y: y0 + rand() * Math.max(0, y1 - y0),
+    x: clamp(x0 + rand() * Math.max(0, x1 - x0), w),
+    y: clamp(y0 + rand() * Math.max(0, y1 - y0), h),
   };
 }
 
@@ -380,7 +398,8 @@ function seededRng(seed) {
    Coordinates are in a fixed 800x480 space; the app scales to the arena.
    Returns timed events the app replays through the real shot pipeline. */
 function simulateDemo(seed = 16, seconds = 30) {
-  const rand = seededRng(seed);
+  if (!finite(seconds) || seconds <= 0) seconds = 0;
+  const rand = seededRng(finite(seed) ? seed : 16);
   const W = 800, H = 480, size = 56;
   const events = [];
   let t = 500; // first target appears after a beat

@@ -84,7 +84,7 @@ test("coach output is severity-ranked, capped, always drillable", () => {
 });
 
 test("difficulty presets shrink targets and lifetime monotonically", () => {
-  const order = ["chill", "standard", "pro", "radiant"]
+  const order = ["chill", "standard", "pro", "elite"]
     .map((k) => L.DIFFICULTIES[k]);
   for (let i = 1; i < order.length; i++) {
     assert.ok(order[i].targetSize < order[i - 1].targetSize);

@@ -1,6 +1,9 @@
 # Cloud9 x JetBrains: Sky's The Limit 选题方案
 
-- 奖金：$25,000 现金（3 类各 $6,000/$2,000 + Bonus $1,000，7 个现金名额）
+> Internal planning notes (Chinese); not part of the submission.
+> English submission text: SUBMISSION.md.
+
+- 奖金：$25,000 现金（3 类各 $6,000/$2,000 + Bonus $1,000，7 个现金名额，另有 GDC 票/旅行等实物）
 - 截止：2027-01-13 03:00 北京时间
 - 官方：https://cloud9.devpost.com/ ｜ 规则：https://cloud9.devpost.com/rules
 - 题材：电竞教练工具 / 小游戏；须用 JetBrains AI 工具（AI Ultimate 等）
@@ -45,23 +48,35 @@ AI Ultimate 码（2 个月）但双码 while supplies last，AI Ultimate 激活
 
 ## 提交要求核对清单
 
-已确认（据重排报告/官方口径）：
+2026-12-18 已核官方规则页原文 https://cloud9.devpost.com/rules ：
 
-- [ ] Devpost 注册并尽早锁 All Products Pack + AI Ultimate 双码
-（限量，等码最长 5 个工作日）
-- [ ] 截止 2027-01-13 03:00 北京时间，预留至少 1 天缓冲
-- [ ] 获奖需身份核验 + affidavit，非美可能 W-8BEN（提前备好证件）
-- [ ] 不购买任何订阅；码拿不到走免费 trial/EAP
+- [x] Devpost 已 Join；All Products Pack + AI Ultimate 双码未到账
+（while supplies last；AI Ultimate 须 IDE/All Products Pack 许可或
+trial/EAP 激活，学生许可无效）。拿不到码走免费 trial/EAP，绝不自费。
+- [x] 截止 2027-01-12 11:00 PT = 2027-01-13 03:00 北京时间；
+评审 01-27–02-03 PT，获奖约 02-08 公布；预留至少 1 天缓冲
+- [x] 三类：Category 1 (VAL/GC) / Category 2 (LoL) /
+Category 3 (Event Mini Game)（本作，Rider recommended，booth 可玩）；
+每类 Best $6,000 + Runner-up $2,000，另 Bonus Best AI-Powered
+Workflow Story $1,000；评审五项等权，Stage One 先验 JetBrains
+工具真实使用
+- [x] 仓库须 GitHub/GitLab/Bitbucket 公开 + 开源许可证（本仓 MIT
+已公开）；鼓励提交 .idea/.junie/.air 作工具证据
+- [x] 视频 <3 分钟、YouTube 公开、展示真实运行、无第三方商标/
+版权音乐（段位名已避开 Riot 的 Immortal/Radiant）
+- [x] 须用至少一个 JetBrains 工具（IDE/Air/Junie）；方法论
+write-up 必填；提交材料须英文（或附英文翻译）
+- [x] 单人可参赛；中国不在排除名单（巴西/魁北克/俄罗斯/克里米亚/
+古巴/伊朗/朝鲜及 OFAC 全面制裁地排除）；成年要求（居住地法定成年）
+- [x] 获奖身份核验 + affidavit，Required Forms 10 个工作日内回，
+非美可能 W-8BEN，奖金 60 天内付；Best 另含 GDC 票+机酒（签证自理，
+去不了只 forfeit GDC 部分）
+- [ ] 提交表单字段（项目名/描述/标签/链接）——打开 Devpost 提交
+入口时逐项核（需账号，浏览器任务）
+- [ ] 原创性：作品须原创或赛期内显著更新；第三方素材须有授权
 
-待核（以官方规则页为准，注册后逐项核对，不确定不假设）：
-
-- [ ] 三类奖项准确类名、每类名额与评审标准（待核）
-- [ ] 是否必须公开代码仓库、仓库平台与许可证要求（待核）
-- [ ] 演示视频时长/形式要求（待核）
-- [ ] JetBrains AI 工具使用证明方式（截图/日志/说明段落）（待核）
-- [ ] 团队人数上限与单人参赛资格（待核）
-- [ ] 作品原创性/既有作品/第三方素材与游戏 IP 使用边界（待核）
-- [ ] 提交表单字段（项目名、描述、标签、链接）（待核）
+注：本文件为内部选题记录，随公开仓库可见；候选只有 3 个，未做
+42 项硬闸第 14 项要求的 20+ 候选——如实记录，不事后补造。
 
 ## 排期（倒排）
 
