@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AimCoach — reaction trainer + on-device coach</title>
+<meta name="description" content="30-second browser aim trainer with an on-device coach that finds your weak quadrant, fatigue fade and aim bias, then prescribes the next drill. No account, no paid API, works offline.">
+<link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+<header>
+  <h1>🎯 AimCoach</h1>
+  <p>30-second aim trainer with a coach that reads your data — weak
+  quadrant, fatigue fade, aim bias — and prescribes the next drill.</p>
+  <p id="demoBanner" class="banner" hidden>▶ DEMO MODE — a scripted player
+  is playing one full round through the real game pipeline.
+  <button id="exitDemo" type="button">Exit demo</button></p>
+</header>
+<main>
+  <section id="controls" aria-label="round controls">
+    <label>Difficulty
+      <select id="difficulty">
+        <option value="chill">Chill · 72px</option>
+        <option value="standard" selected>Standard · 56px</option>
+        <option value="pro">Pro · 44px</option>
+        <option value="radiant">Radiant · 36px</option>
+      </select>
+    </label>
+    <button id="start" type="button">Start round (Space)</button>
+    <button id="pause" type="button" hidden>Pause (Esc)</button>
+    <button id="demoBtn" type="button">▶ Watch demo</button>
+    <button id="sound" type="button" aria-pressed="true">🔊 Sound on</button>
+  </section>
+  <section id="hud" aria-label="live stats">
+    <span>Time <b id="time">30.0</b>s</span>
+    <span>Hits <b id="hits">0</b>/<b id="attempts">0</b></span>
+    <span>Accuracy <b id="acc">–</b></span>
+    <span>Median <b id="med">–</b></span>
+    <span>Streak <b id="streak">0</b> 🔥</span>
+    <span>Score <b id="score">0</b></span>
+    <span>Rank <b id="rank">Unranked</b></span>
+    <span>Best <b id="best">–</b></span>
+  </section>
+  <div id="arena" aria-label="aim arena">
+    <div id="target" hidden></div>
+    <div id="botCursor" hidden aria-hidden="true"></div>
+    <div id="overlay" hidden><span id="overlayText"></span></div>
+  </div>
+  <p class="hint">Click targets before they expire. Misses count, expired
+  targets count — the coach sees everything. Esc pauses.</p>
+  <section id="coach" hidden aria-live="polite">
+    <h2>🧠 Coach review <span id="reviewRank" class="pill"></span></h2>
+    <div id="summary"></div>
+    <div id="advice"></div>
+    <h3>Quadrant heatmap</h3>
+    <div id="heatmap" aria-label="per-quadrant accuracy"></div>
+    <h3>Progress</h3>
+    <canvas id="chart" width="860" height="160"></canvas>
+    <p>
+      <button id="copyResult" type="button">📋 Copy full result</button>
+      <span id="copyState" class="hint"></span>
+    </p>
+    <p class="hint">History is stored locally in your browser (demo rounds
+    are never saved). Coach logic runs fully on-device — deterministic
+    rule engine, no account, no paid API, works offline.</p>
+  </section>
+</main>
+<footer>
+  <p class="hint">Built for Cloud9 x JetBrains: Sky's The Limit ·
+  Category 3. Add <code>?demo=1</code> to the URL for an auto-playing
+  demo round (for recording).</p>
+</footer>
+<script src="src/logic.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>

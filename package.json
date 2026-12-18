@@ -1,0 +1,11 @@
+{
+  "description": "30-second aim trainer + on-device coach (Cloud9 x JetBrains, Category 3). Zero dependencies, offline, ?demo=1 auto-plays a demo round.",
+  "license": "MIT",
+  "name": "aimcoach",
+  "private": true,
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "test": "node --test tests/logic.test.js tests/coach.test.js"
+  },
+  "version": "0.2.0"
+}
