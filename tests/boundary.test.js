@@ -60,4 +60,13 @@ test("simulateDemo degenerate durations are empty, not crashes", () => {
   assert.strictEqual(L.simulateDemo(16, -5).events.length, 0);
   assert.strictEqual(L.simulateDemo(NaN, 30).events.length,
     L.simulateDemo(16, 30).events.length);
+  // Regression (2026-12-19 recheck4): corrupted history / incomplete
+  // stats / NaN arena must degrade, not crash the coach.
+  assert.strictEqual(L.trendOf("abc"), null);
+  assert.ok(L.coachAdvice({ attempts: 20, accuracy: 0.5, medianReactionMs: 400 }, "x").length >= 1);
+  assert.deepStrictEqual(L.nextTarget(() => 0.5, NaN, 100, 50), { x: 0, y: 0 });
+  // Exact score formula pin (mine M2): 10 hits, acc 1, reaction 350ms.
+  const perfect = Array.from({ length: 10 },
+    () => ({ hit: true, reactionMs: 350, quadrant: "TL", dx: 0, dy: 0 }));
+  assert.strictEqual(L.summarize(perfect).score, 1533);
 });

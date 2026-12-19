@@ -134,7 +134,7 @@ function summarize(rawShots) {
 
 function weakestQuadrant(stats) {
   let worst = null;
-  for (const [q, v] of Object.entries(stats.byQuadrant)) {
+  for (const [q, v] of Object.entries(stats?.byQuadrant || {})) {
     if (v.attempts < 3 || v.accuracy == null) continue;
     if (!worst || v.accuracy < worst.accuracy) worst = { quadrant: q, ...v };
   }
@@ -143,7 +143,7 @@ function weakestQuadrant(stats) {
 
 function slowestQuadrant(stats) {
   let slow = null;
-  for (const [q, v] of Object.entries(stats.byQuadrant)) {
+  for (const [q, v] of Object.entries(stats?.byQuadrant || {})) {
     if (v.hits < 3 || v.avgReactionMs == null) continue;
     if (!slow || v.avgReactionMs > slow.avgReactionMs) slow = { quadrant: q, ...v };
   }
@@ -166,7 +166,7 @@ function rankOf(stats) {
 /* Trend across past sessions: least-squares slope of median reaction
    (ms/session, negative = improving) over the last up-to-8 sessions. */
 function trendOf(history) {
-  const pts = (history || [])
+  const pts = (Array.isArray(history) ? history : [])
     .filter((h) => h && finite(h.medianReactionMs) && h.medianReactionMs >= 0)
     .slice(-8);
   if (pts.length < 3) return null;
@@ -258,6 +258,7 @@ function coachAdvice(stats, history = []) {
       ((stats.fatigueDeltaMs != null && stats.fatigueDeltaMs > 80) ||
        (stats.fatigueAccDrop || 0) > 0.15)) {
     const med = (v) => v != null ? `${Math.round(v)}ms` : "no hits";
+    stats = { ...stats, secondHalf: stats.secondHalf || {}, firstHalf: stats.firstHalf || {} };
     advice.push({
       focus: "fatigue", severity: 2, title: "You fade late in the round",
       text: `Second-half median was ${med(stats.secondHalf.medianReactionMs)} ` +
@@ -274,7 +275,7 @@ function coachAdvice(stats, history = []) {
     });
   }
 
-  const { meanDx, meanDy, samples } = stats.bias;
+  const { meanDx, meanDy, samples } = stats.bias || { meanDx: null, meanDy: null, samples: 0 };
   if (samples >= 12 && meanDx != null &&
       (Math.abs(meanDx) > 12 || Math.abs(meanDy) > 12)) {
     const dir = Math.abs(meanDx) >= Math.abs(meanDy)
@@ -362,6 +363,9 @@ function coachAdvice(stats, history = []) {
 }
 
 function nextTarget(rand, w, h, size, quadrant = null) {
+  if (!finite(w) || !finite(h) || w <= 0 || h <= 0) return { x: 0, y: 0 };
+  if (!finite(size) || size <= 0) size = 56;
+  if (typeof rand !== "function") rand = Math.random;
   // rand: () => [0,1). Centre keeps the whole target inside the arena
   // and (for quadrant drills) the centre strictly inside that quadrant.
   const half = Math.min(size, w, h) / 2;
