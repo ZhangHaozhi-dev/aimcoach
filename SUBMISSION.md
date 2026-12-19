@@ -82,7 +82,7 @@ was opened and indexed in IntelliJ IDEA 2025.3 (build IU-253.28294.334,
 free tier; All Products Pack + AI Ultimate codes redeemed 2026-12-19,
 valid to 2027-02-18), the IDE generated `.idea/` project files, and
 IntelliJ's headless code inspection (`idea.sh inspect`) was run over
-the codebase. Evidence screenshot: `jetbrains-evidence.png` in the
+the codebase. Evidence screenshot: `jetbrains-evidence.jpg` in the
 repo. The deterministic
 core/test split is what made AI-assisted development safe here: every
 suggested change had to keep the test suite green.
@@ -163,7 +163,7 @@ javascript, html5, css3, canvas, webaudio, node-test, intellij-idea
       获奖 affidavit + 非美 W-8BEN、10 个工作日内回表
 - [x] 双码到账并兑换（2026-12-19，有效期至 2027-02-18）→
       IntelliJ IDEA 2025.3 打开/索引项目、生成 .idea、跑 headless
-      inspection、截图 jetbrains-evidence.png，TODO 已回填
+      inspection、截图 jetbrains-evidence.jpg，TODO 已回填
 - [ ] AI Ultimate / Junie 实际使用：需 Ethan 在 IDE 登录 JetBrains
       账号激活后用一次并留证（本地免费档未登录，未冒充已用）
 - [ ] 演示视频 <3 分钟上传 YouTube 公开（脚本见 DEMO_SCRIPT.md），

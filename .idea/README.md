@@ -5,4 +5,4 @@ AimCoach project was opened and indexed on 2026-12-19, during the
 Cloud9 x JetBrains hackathon window. All Products Pack + AI Ultimate
 codes were redeemed the same day (valid to 2027-02-18). Headless code
 inspection (`idea.sh inspect`) was also run over the codebase.
-Screenshot evidence: `../jetbrains-evidence.png`.
+Screenshot evidence: `../jetbrains-evidence.jpg`.
