@@ -48,10 +48,10 @@ history. See `DEMO_SCRIPT.md` for the ≤3-minute video script and
 ## Test
 
 ```bash
-npm test   # node --test tests/logic.test.js tests/coach.test.js tests/boundary.test.js
+npm test   # node --test tests/logic.test.js tests/coach.test.js tests/boundary.test.js tests/ml-coach.test.js
 ```
 
-23 tests over the pure core, including demo determinism (same seed →
+29 tests over the pure core (23 original + 6 ML-coach), including demo determinism (same seed →
 identical round), demo geometry honesty (scripted hits/misses match
 the real hit test), every coach rule, and boundary cases (NaN/bad
 inputs, accuracy-only fatigue, tiny-arena quadrant placement).
@@ -73,6 +73,14 @@ inputs, accuracy-only fatigue, tiny-arena quadrant placement).
   deterministic local rule engine — zero runtime cost, explainable,
   private, offline. JetBrains tools are for development time only
   (see Tooling), never at runtime.
+- `src/ml-coach.js` — on-device ML coach: a multinomial logistic
+  regression (shared per-quadrant scorer + softmax, 6 features) that
+  predicts your latent weak quadrant from per-quadrant accuracy and
+  reaction time, with model confidence, and prescribes an isolation
+  drill. Trained offline at zero cost on 6,000 SIMULATED player rounds
+  (disclosed: not real-user data); held-out 2,000 simulated rounds:
+  82.0% weak-quadrant recovery vs 68.1% for the lowest-accuracy rule
+  and 25% chance. Inference is pure JS, offline, no paid API.
 
 ## Tooling (JetBrains)
 

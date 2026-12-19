@@ -2,6 +2,7 @@
 /* AimCoach browser app: rounds, drills, demo replay, on-device coach.
    All analysis lives in src/logic.js (pure + unit-tested). */
 const L = window.AimCoachLogic;
+const ML = window.AimCoachML;
 const $ = (id) => document.getElementById(id);
 const arena = $("arena"), target = $("target"), botCursor = $("botCursor");
 const HISTORY_KEY = "aimcoach.history.v1";
@@ -318,7 +319,9 @@ function endRound() {
     chartHistory = [...history, { medianReactionMs: stats.medianReactionMs,
                                   accuracy: stats.accuracy, demo: true }];
   }
-  lastReview = { stats, advice, rank, demo: wasDemo, drill: finished.drill };
+  const mlPred = ML ? ML.predictWeakQuadrant(stats) : null;
+  lastReview = { stats, advice, rank, demo: wasDemo, drill: finished.drill, mlPred };
+  renderMl(mlPred);
   renderReview(stats, advice, rank, wasDemo);
   drawChart(chartHistory);
   $("coach").hidden = false;
@@ -389,6 +392,40 @@ function renderReview(stats, advice, rank, wasDemo) {
   $("copyState").textContent = "";
 }
 
+
+/* ML coach card: probabilistic weak-quadrant prediction (on-device
+   logistic regression, trained on simulated players -- see ml-coach.js). */
+function renderMl(pred) {
+  const box = $("mlCoach");
+  box.innerHTML = "";
+  if (!pred) return;
+  const card = document.createElement("article");
+  card.className = "adviceCard sev2";
+  const h = document.createElement("h4");
+  h.textContent = `🤖 ML coach prediction: weak side ${pred.quadrant} ` +
+    `(${L.QUADRANT_NAMES[pred.quadrant]})`;
+  const p = document.createElement("p");
+  p.textContent = "A small on-device ML model (logistic regression trained " +
+    "on 6,000 simulated player rounds, 82% held-out weak-quadrant " +
+    "recovery vs 68% for the lowest-accuracy rule) reads your accuracy " +
+    "and reaction time per quadrant and predicts where you will leak " +
+    "points next round.";
+  const ev = document.createElement("p");
+  ev.className = "evidence";
+  ev.textContent = "Model confidence: " + L.QUADRANTS.map((q) =>
+    `${q} ${Math.round(pred.probabilities[q] * 100)}%`).join(" · ") +
+    " (softmax over simulated-player training, not a real-world guarantee)";
+  const row = document.createElement("div"); row.className = "drillRow";
+  const btn = document.createElement("button");
+  btn.textContent = `Start ML drill: quadrant ${pred.quadrant} · 30s · 64px`;
+  btn.onclick = () => { $("demoBanner").hidden = true; startRound(pred.drill); };
+  const goal = document.createElement("span");
+  goal.className = "goal"; goal.textContent = "🎯 " + pred.drill.goal;
+  row.append(btn, goal);
+  card.append(h, p, ev, row);
+  box.appendChild(card);
+}
+
 function drawChart(history) {
   const c = $("chart"), ctx = c.getContext("2d");
   ctx.clearRect(0, 0, c.width, c.height);
@@ -426,7 +463,7 @@ function drawChart(history) {
 /* ---------- copy full result (one click, no manual selection) ---------- */
 function resultText() {
   if (!lastReview) return "";
-  const { stats, advice, rank, demo } = lastReview;
+  const { stats, advice, rank, demo, mlPred } = lastReview;
   const ms = (v) => v != null ? Math.round(v) + "ms" : "–";
   const lines = [
     `🎯 AimCoach result${demo ? " (demo round)" : ""} — Rank: ${rank}`,
@@ -448,6 +485,9 @@ function resultText() {
         ` ${a.drill.seconds}s ${a.drill.targetSize}px — ${a.drill.goal}`,
     ]),
   ];
+  if (mlPred) lines.push("", `🤖 ML coach: predicted weak quadrant ` +
+    `${mlPred.quadrant} (${Math.round(mlPred.confidence * 100)}% model ` +
+    `confidence; on-device logistic regression, simulated-player training).`);
   return lines.join("\n");
 }
 $("copyResult").addEventListener("click", async () => {

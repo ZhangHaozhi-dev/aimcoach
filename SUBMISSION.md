@@ -76,6 +76,15 @@ model call: it exposes the same diagnosis + prescription interface an
 LLM coach would, but it is deterministic, explainable (every claim
 shows its evidence), private (history never leaves the browser), and
 free forever — it works fully offline with no account and no API key.
+On top of the rules sits a small **on-device ML model**
+(`src/ml-coach.js`): a multinomial logistic regression that predicts
+your latent weak quadrant from per-quadrant accuracy and reaction
+time, with model confidence, and prescribes the isolation drill. It
+was trained offline at zero cost on 6,000 simulated player rounds
+(disclosed: simulated, not real-user data); on 2,000 held-out
+simulated rounds it recovers the latent weak quadrant 82.0% of the
+time vs 68.1% for the lowest-observed-accuracy rule and 25% chance.
+Inference is pure JS in the browser.
 
 Tooling: JetBrains tool use during the hackathon window — the project
 was opened and indexed in IntelliJ IDEA 2025.3 (build IU-253.28294.334,
@@ -122,7 +131,7 @@ no per-play cost.
   play — and shows its work.
 - Zero-cost by construction: no server, no account, no paid API,
   works offline from a single folder.
-- 23 unit tests over the core, including demo determinism,
+- 29 unit tests over the core (23 original + 6 ML-coach), including demo determinism,
   geometry honesty (every scripted hit/miss matches the hit test),
   and boundary cases (bad inputs cannot poison the stats).
 
@@ -168,8 +177,10 @@ javascript, html5, css3, canvas, webaudio, node-test, intellij-idea
       账号激活后用一次并留证（本地免费档未登录，未冒充已用）
 - [ ] 演示视频 <3 分钟上传 YouTube 公开（脚本见 DEMO_SCRIPT.md），
       链接填入；无第三方商标/版权音乐
-- [ ] 截图 3–5 张：对局中 HUD、教练复盘卡、象限热力图、进度曲线、
-      demo 模式横幅
+- [x] 截图 3–5 张：对局中 HUD、教练复盘卡、象限热力图、进度曲线、
+      demo 模式横幅（2026-12-19 已备 5 张 1600x1000 于 screenshots/，
+      程序化渲染非浏览器截屏、数据为 simulateDemo(16,30) 真实值，
+      见 evidence/screenshots-20261219.md；已上传 Devpost 图库并回读（evidence/gallery-uploaded-20261219.md））
 - [x] 部署链接与 `?demo=1` 链接实测可打开（2026-12-18 文本抓取
       核验；提交前再无痕窗口复核）
 - [ ] Ethan 本人确认后才提交；涉及身份核验/affidavit 提前备证件

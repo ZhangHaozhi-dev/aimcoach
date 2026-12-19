@@ -1,11 +1,11 @@
 {
-  "description": "30-second aim trainer + on-device coach (Cloud9 x JetBrains, Category 3 Event Mini Game). Zero dependencies, offline, ?demo=1 auto-plays a demo round.",
+  "description": "30-second aim trainer + on-device rule coach + ML weak-quadrant predictor (Cloud9 x JetBrains, Category 3 Event Mini Game). Zero dependencies, offline, ?demo=1 auto-plays a demo round.",
   "license": "MIT",
   "name": "aimcoach",
   "private": true,
   "scripts": {
     "start": "python3 -m http.server 8000",
-    "test": "node --test tests/logic.test.js tests/coach.test.js tests/boundary.test.js"
+    "test": "node --test tests/logic.test.js tests/coach.test.js tests/boundary.test.js tests/ml-coach.test.js"
   },
-  "version": "0.2.0"
+  "version": "0.3.0"
 }

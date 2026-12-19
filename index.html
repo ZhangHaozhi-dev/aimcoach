@@ -53,6 +53,7 @@
     <h2>🧠 Coach review <span id="reviewRank" class="pill"></span></h2>
     <div id="summary"></div>
     <div id="advice"></div>
+    <div id="mlCoach"></div>
     <h3>Quadrant heatmap</h3>
     <div id="heatmap" role="group" aria-label="Per-quadrant accuracy"></div>
     <h3>Progress</h3>
@@ -62,8 +63,10 @@
       <span id="copyState" class="hint" aria-live="polite"></span>
     </p>
     <p class="hint">History is stored locally in your browser (demo rounds
-    are never saved). Coach logic runs fully on-device — deterministic
-    rule engine, no account, no paid API, works offline.</p>
+    are never saved). Coach logic runs fully on-device — a deterministic
+    rule engine plus a small ML model (logistic regression trained on
+    simulated players) that predicts your weak quadrant. No account,
+    no paid API, works offline.</p>
   </section>
 </main>
 <footer>
@@ -72,6 +75,7 @@
   demo round (for recording).</p>
 </footer>
 <script src="src/logic.js"></script>
+<script src="src/ml-coach.js"></script>
 <script src="src/app.js"></script>
 </body>
 </html>
