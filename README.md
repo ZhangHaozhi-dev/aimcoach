@@ -77,13 +77,7 @@ inputs, accuracy-only fatigue, tiny-arena quadrant placement).
 ## Tooling (JetBrains)
 
 - Status (honest, pre-submission): registered for the hackathon; the
-  All Products Pack + AI Ultimate codes have not arrived yet. Once
-  they land, the project will be opened and worked on in a JetBrains
-  IDE (with AI Assistant / Junie), the real `.idea/` / `.junie/`
-  folders committed as supporting evidence (the rules encourage
-  this), and this section updated with the IDE name/version and what
-  the AI tools actually did. Until then, no JetBrains usage is
-  claimed.
+  All Products Pack + AI Ultimate codes were redeemed 2026-12-19 (valid to 2027-02-18, no card). The project was opened and indexed in IntelliJ IDEA and headless inspection was run (.idea/ in repo, jetbrains-evidence.jpg). AI Ultimate / Junie have NOT been used yet; no Junie usage is claimed.
 
 ## Roadmap to submission
 
@@ -92,8 +86,7 @@ inputs, accuracy-only fatigue, tiny-arena quadrant placement).
 - [x] Demo mode (`?demo=1`), Devpost draft (`SUBMISSION.md`),
       video script (`DEMO_SCRIPT.md`)
 - [x] Public repo (MIT) + deployed static demo on GitHub Pages
-- [ ] Redeem All Products Pack + AI Ultimate codes when the email
-      lands; use JetBrains tools and record evidence (Stage One
-      pass/fail requires genuine JetBrains tool use)
+- [x] Redeem All Products Pack + AI Ultimate codes (2026-12-19); IntelliJ opened/indexed + inspection evidence recorded
+- [ ] Use AI Ultimate / Junie in IDE and record evidence (not yet done; do not claim)
 - [ ] Record demo video <3 min (YouTube, public), screenshots,
       Devpost submission

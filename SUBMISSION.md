@@ -1,6 +1,6 @@
 # Devpost 提交文案草稿 — AimCoach
 
-> 状态：草稿，**未提交**。带 `[TODO]` 的字段提交前必须补齐/核对；
+> 状态：草稿，**未提交**。提交前字段须逐项核对；
 > JetBrains 双码已兑换、IDE 已实际使用留证；AI Ultimate/Junie 未用，勿写成已完成。
 > 赛道：**Category 3 (Event Mini Game)**（2026-12-18 已核官方规则页
 > 原文 https://cloud9.devpost.com/rules ）。截止：2027-01-12 11:00
@@ -163,7 +163,7 @@ javascript, html5, css3, canvas, webaudio, node-test, intellij-idea
       获奖 affidavit + 非美 W-8BEN、10 个工作日内回表
 - [x] 双码到账并兑换（2026-12-19，有效期至 2027-02-18）→
       IntelliJ IDEA 2025.3 打开/索引项目、生成 .idea、跑 headless
-      inspection、截图 jetbrains-evidence.jpg，TODO 已回填
+      inspection、截图 jetbrains-evidence.jpg，字段已回填
 - [ ] AI Ultimate / Junie 实际使用：需 Ethan 在 IDE 登录 JetBrains
       账号激活后用一次并留证（本地免费档未登录，未冒充已用）
 - [ ] 演示视频 <3 分钟上传 YouTube 公开（脚本见 DEMO_SCRIPT.md），

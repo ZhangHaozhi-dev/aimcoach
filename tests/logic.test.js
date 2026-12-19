@@ -24,6 +24,8 @@ test("empty session is safe", () => {
   assert.strictEqual(s.medianReactionMs, null);
   assert.strictEqual(L.rankOf(s), "Unranked");
   assert.strictEqual(L.coachAdvice(s)[0].focus, "baseline");
+  assert.strictEqual(L.coachAdvice(null)[0].focus, "baseline");
+  assert.strictEqual(L.coachAdvice([])[0].focus, "baseline");
 });
 
 test("weakest quadrant detected and prescribed", () => {

@@ -185,11 +185,11 @@ function trendOf(history) {
    drill. Same interface an LLM coach would return (diagnosis +
    prescription), but deterministic, explainable, zero-cost. */
 function coachAdvice(stats, history = []) {
-  if (stats.attempts < 10) {
+  if (!stats || !(stats.attempts >= 10)) {
     return [{
       focus: "baseline", severity: 3, title: "Get a baseline",
       text: "Play a full 30s round first — I need at least 10 shots to diagnose.",
-      evidence: `${stats.attempts} shots so far`,
+      evidence: `${stats?.attempts ?? 0} shots so far`,
       drill: { mode: "classic", seconds: 30, targetSize: 56,
                goal: "Finish a full round without rushing" },
     }];
