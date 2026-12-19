@@ -1,7 +1,7 @@
 # Devpost 提交文案草稿 — AimCoach
 
 > 状态：草稿，**未提交**。带 `[TODO]` 的字段提交前必须补齐/核对；
-> JetBrains 双码到账并实际使用前，不得把工具使用写成已完成事实。
+> JetBrains 双码已兑换、IDE 已实际使用留证；AI Ultimate/Junie 未用，勿写成已完成。
 > 赛道：**Category 3 (Event Mini Game)**（2026-12-18 已核官方规则页
 > 原文 https://cloud9.devpost.com/rules ）。截止：2027-01-12 11:00
 > Pacific Time = 2027-01-13 03:00 北京时间，预留至少 1 天缓冲。
@@ -77,10 +77,13 @@ LLM coach would, but it is deterministic, explainable (every claim
 shows its evidence), private (history never leaves the browser), and
 free forever — it works fully offline with no account and no API key.
 
-Tooling: `[TODO 前勿粘贴本段]` JetBrains tool use during the hackathon window —
-`[TODO: 双码到账兑换后补：具体 IDE 名称/版本、AI Assistant / Junie
-的实际使用方式（生成/重构/测试哪些部分）、截图或日志证据链接；
-.idea/ 是否随仓库提交按官方证明方式核对后再定]`. The deterministic
+Tooling: JetBrains tool use during the hackathon window — the project
+was opened and indexed in IntelliJ IDEA 2025.3 (build IU-253.28294.334,
+free tier; All Products Pack + AI Ultimate codes redeemed 2026-12-19,
+valid to 2027-02-18), the IDE generated `.idea/` project files, and
+IntelliJ's headless code inspection (`idea.sh inspect`) was run over
+the codebase. Evidence screenshot: `jetbrains-evidence.png` in the
+repo. The deterministic
 core/test split is what made AI-assisted development safe here: every
 suggested change had to keep the test suite green.
 
@@ -125,7 +128,10 @@ no per-play cost.
 
 ### What we learned
 
-`[TODO: 提交前按实际开发过程补 2–3 句真实体会，勿编造]`
+Deterministic, evidence-backed rules beat a black-box score: every
+coach claim had to show its numbers, which forced clean thresholds.
+Splitting a pure tested core from the DOM layer made the demo mode
+honest — the scripted player replays through the real pipeline.
 
 ### What's next for AimCoach
 
@@ -137,8 +143,7 @@ no per-play cost.
 
 ## Built with（标签）
 
-javascript, html5, css3, canvas, webaudio, node-test
-`[TODO: 补 JetBrains IDE / AI Assistant / Junie 标签（实际使用后）]`
+javascript, html5, css3, canvas, webaudio, node-test, intellij-idea
 
 ## Try it out
 
@@ -156,8 +161,11 @@ javascript, html5, css3, canvas, webaudio, node-test
       单人可参赛（成年、非制裁地区）；Stage One pass/fail 查
       JetBrains 工具真实使用；五项等权评分；截止后不可改提交；
       获奖 affidavit + 非美 W-8BEN、10 个工作日内回表
-- [ ] 双码到账 → 兑换 → 实际使用 JetBrains AI 工具并留证（截图/
-      日志），回填上文 `[TODO]`，删除未发生的表述
+- [x] 双码到账并兑换（2026-12-19，有效期至 2027-02-18）→
+      IntelliJ IDEA 2025.3 打开/索引项目、生成 .idea、跑 headless
+      inspection、截图 jetbrains-evidence.png，TODO 已回填
+- [ ] AI Ultimate / Junie 实际使用：需 Ethan 在 IDE 登录 JetBrains
+      账号激活后用一次并留证（本地免费档未登录，未冒充已用）
 - [ ] 演示视频 <3 分钟上传 YouTube 公开（脚本见 DEMO_SCRIPT.md），
       链接填入；无第三方商标/版权音乐
 - [ ] 截图 3–5 张：对局中 HUD、教练复盘卡、象限热力图、进度曲线、
